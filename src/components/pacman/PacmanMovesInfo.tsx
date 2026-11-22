@@ -9,6 +9,7 @@ import {
   sumPlayerMoves,
 } from "./hooks/usePacman/reducer";
 import { PacMan } from "./PacMan";
+import { DogCatcher } from "./DogCatcher";
 
 const Container = styled.div``;
 
@@ -39,11 +40,11 @@ export function PacmanMovesInfo({ uiState }: Props): JSX.Element {
     <Container>
       <Card>
         <SmallHeading $centered={true} style={{ paddingBottom: "1rem" }}>
-          Pacman moves
+          Dog catcher moves
         </SmallHeading>
         <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
           <div>
-            <PacMan state={uiState} />
+            <DogCatcher />
             <Moves style={{ marginTop: "1rem" }}>{MIN_PACMAN_MOVES}</Moves>
           </div>
           <MathsSymbol>+</MathsSymbol>

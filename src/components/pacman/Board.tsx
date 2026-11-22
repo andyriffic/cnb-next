@@ -107,7 +107,11 @@ const getDirectionIndicator = (
       case "start":
         return <>🐾</>;
       case "end":
-        return <>🏠</>;
+        return (
+          <span style={{ display: "inline-block", transform: "scale(5)" }}>
+            🏠
+          </span>
+        );
       default:
         return <></>;
     }
