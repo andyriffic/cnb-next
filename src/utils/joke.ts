@@ -111,34 +111,34 @@ const JOKES: Joke[] = [
 ];
 
 const DOG_JOKES: Joke[] = [
-  // {
-  //   jokeText: "What did the mortgage broker say to the Golden Retriever?",
-  //   answer: "Great news! you've been pre-a-paw-ved",
-  // },
-  // {
-  //   jokeText: "Why did dog get get rejected for a Home Loan?",
-  //   answer: "Their credit score was ruff",
-  // },
-  // {
-  //   jokeText: "Why did the web developer get a Labrador?",
-  //   answer: "He needed help fetching the API data!",
-  // },
-  // {
-  //   jokeText: "Why did the web developer get a Labrador?",
-  //   answer: "He needed help re-fetching the API data!",
-  // },
-  // {
-  //   jokeText: "Why did the dog fail the coding interview?",
-  //   answer: "Their bark-end code had too many bugs",
-  // },
-  // {
-  //   jokeText: "How did the puppy buy his first house?",
-  //   answer: "He put down a 20% down-paw-ment",
-  // },
-  // {
-  //   jokeText: "Why did the dogs web application run out of memory?",
-  //   answer: "It had too many barks and not enough bytes.",
-  // },
+  {
+    jokeText: "What did the mortgage broker say to the Golden Retriever?",
+    answer: "Great news! you've been pre-a-paw-ved",
+  },
+  {
+    jokeText: "Why did dog get get rejected for a Home Loan?",
+    answer: "Their credit score was ruff",
+  },
+  {
+    jokeText: "Why did the web developer get a Labrador?",
+    answer: "He needed help fetching the API data!",
+  },
+  {
+    jokeText: "Why did the web developer get a Labrador?",
+    answer: "He needed help re-fetching the API data!",
+  },
+  {
+    jokeText: "Why did the dog fail the coding interview?",
+    answer: "Their bark-end code had too many bugs",
+  },
+  {
+    jokeText: "How did the puppy buy his first house?",
+    answer: "He put down a 20% down-paw-ment",
+  },
+  {
+    jokeText: "Why did the dogs web application run out of memory?",
+    answer: "It had too many barks and not enough bytes.",
+  },
   {
     jokeText: "How did the Mortgage Choice broker help his dog?",
     answer: "He lender dog a bone",
