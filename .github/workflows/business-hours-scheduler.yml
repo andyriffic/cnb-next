@@ -7,7 +7,7 @@ on:
     # checking the real Sydney wall-clock time at runtime sidesteps that
     # entirely. Minute 7 (not 0) avoids the top-of-hour congestion that
     # commonly delays GitHub's scheduled runs.
-    - cron: "7 * * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
           echo "Sydney day=$day hour=$hour"
 
           desired="down"
-          if [[ "$day" =~ ^(1|2|4|5)$ ]] && [ "$hour" -ge 6 ] && [ "$hour" -lt 17 ]; then
+          if [[ "$day" =~ ^(1|2|4|5)$ ]] && [ "$hour" -ge 5 ] && [ "$hour" -lt 17 ]; then
             desired="up"
           fi
           echo "Desired state: $desired"
