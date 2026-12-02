@@ -15,6 +15,7 @@ import {
   deletePlayerSpaceRaceDetails,
   deletePlayerZombieDetails,
   updatePlayerDetails,
+  updatePlayerNameFetch,
 } from "../../utils/api";
 import { Card } from "../Atoms";
 import { EvenlySpaced } from "../Layouts";
@@ -85,6 +86,17 @@ export const AdminPlayerEdit = ({ player, onClose }: Props) => {
       </EvenlySpaced>
       <div>
         <form>
+          <AdminPlayerEditStringValue
+            label="Name"
+            id="player_name"
+            value={playerCopy.name}
+            onChange={(value) =>
+              setPlayerCopy({
+                ...playerCopy,
+                name: value,
+              })
+            }
+          />
           <AdminPlayerEditBooleanValue
             label="Retired"
             id="retired"
@@ -516,9 +528,15 @@ export const AdminPlayerEdit = ({ player, onClose }: Props) => {
         <button
           onClick={() => {
             console.log("Saving", playerCopy);
-            updatePlayerDetails(playerCopy.id, playerCopy.details || {}).then(
-              () => onClose(true),
-            );
+            const nameChanged =
+              playerCopy.name.trim() !== "" &&
+              playerCopy.name.trim() !== player.name;
+            Promise.all([
+              updatePlayerDetails(playerCopy.id, playerCopy.details || {}),
+              nameChanged
+                ? updatePlayerNameFetch(playerCopy.id, playerCopy.name)
+                : Promise.resolve(),
+            ]).then(() => onClose(true));
           }}
         >
           Save

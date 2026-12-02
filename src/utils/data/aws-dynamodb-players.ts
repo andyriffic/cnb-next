@@ -165,3 +165,30 @@ export const updatePlayerLegacyTags = (
       });
   });
 };
+
+export const updatePlayerName = (
+  playerId: string,
+  name: string
+): Promise<void> => {
+  const params: UpdateItemCommandInput = {
+    TableName: DB_TABLE_NAME_PLAYERS,
+    Key: {
+      id: { S: playerId },
+    },
+    UpdateExpression: "set #n = :n",
+    ExpressionAttributeNames: { "#n": "name" },
+    ExpressionAttributeValues: {
+      ":n": { S: name },
+    },
+  };
+
+  return new Promise((resolve, reject) => {
+    ddbClient
+      .send(new UpdateItemCommand(params))
+      .then(() => resolve())
+      .catch((reason) => {
+        console.error("DYNAMODB ERROR", reason);
+        reject(reason);
+      });
+  });
+};

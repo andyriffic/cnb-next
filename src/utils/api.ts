@@ -45,6 +45,26 @@ export const updatePlayerDetails = (
   });
 };
 
+export const updatePlayerNameFetch = (
+  playerId: string,
+  name: string,
+): Promise<void> => {
+  return new Promise((resolve, reject) => {
+    fetch(`/api/player/${playerId}/name`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name }),
+    })
+      .then(() => resolve())
+      .catch((reason) => {
+        console.log(reason);
+        reject(reason);
+      });
+  });
+};
+
 export const updateSnakesAndLaddersState = (
   playerId: string,
   cellIndex: number,
