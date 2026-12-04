@@ -4,39 +4,48 @@ import {
   updatePlayer,
 } from "../../../utils/data/aws-dynamodb-players";
 import { PlayerDetails } from "../../../types/Player";
-import { SETTINGS_PLAYER_ID } from "../../../constants";
+import {
+  describeResetTarget,
+  getPlayersToReset,
+} from "../../../utils/data/players-to-reset";
 
 export default async function userHandler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
   const { query, method } = req;
-  const { id } = query;
+  const { team } = query;
 
   switch (method) {
     case "PUT":
-      console.log("RESETTING SNAKES AND LADDERS FOR ALL PLAYERS");
+      console.log(
+        `RESETTING SNAKES AND LADDERS FOR ${describeResetTarget(team)}`,
+      );
       const allPlayers = await getAllPlayers();
 
       if (!allPlayers) {
         console.info("No players found in DB");
-        res.status(404);
+        res.status(404).end();
         return;
       }
 
-      allPlayers
-        .filter((p) => p.id !== SETTINGS_PLAYER_ID)
-        .filter((p) => !!p.details?.snakesAndLadders)
-        .forEach(async (player) => {
-          const playerDetails: PlayerDetails = {
-            ...player.details,
-          };
-          delete playerDetails.snakesAndLadders;
+      await Promise.all(
+        getPlayersToReset(allPlayers, team)
+          .filter((p) => !!p.details?.snakesAndLadders)
+          .map(async (player) => {
+            const playerDetails: PlayerDetails = {
+              ...player.details,
+            };
+            delete playerDetails.snakesAndLadders;
 
-          await updatePlayer(player.id, playerDetails).then(() =>
-            console.info("Reset player snakes and ladders details", player.id),
-          );
-        });
+            await updatePlayer(player.id, playerDetails).then(() =>
+              console.info(
+                "Reset player snakes and ladders details",
+                player.id,
+              ),
+            );
+          }),
+      );
 
       res.status(200).send("OK");
       break;

@@ -83,9 +83,12 @@ export const updateSnakesAndLaddersState = (
   });
 };
 
-export const resetAllPlayerZombieDetails = (): Promise<void> => {
+const withTeamQuery = (url: string, team: string | undefined): string =>
+  team ? `${url}?team=${encodeURIComponent(team)}` : url;
+
+export const resetAllPlayerZombieDetails = (team?: string): Promise<void> => {
   return new Promise((resolve, reject) => {
-    fetch(`/api/players/reset-zombie-run`, {
+    fetch(withTeamQuery(`/api/players/reset-zombie-run`, team), {
       method: "PUT",
     })
       .then(() => resolve())
@@ -96,9 +99,9 @@ export const resetAllPlayerZombieDetails = (): Promise<void> => {
   });
 };
 
-export const resetAllPlayerPacmanDetails = (): Promise<void> => {
+export const resetAllPlayerPacmanDetails = (team?: string): Promise<void> => {
   return new Promise((resolve, reject) => {
-    fetch(`/api/players/reset-pacman`, {
+    fetch(withTeamQuery(`/api/players/reset-pacman`, team), {
       method: "PUT",
     })
       .then(() => resolve())
@@ -109,9 +112,9 @@ export const resetAllPlayerPacmanDetails = (): Promise<void> => {
   });
 };
 
-export const resetAllPlayerTotalCoins = (): Promise<void> => {
+export const resetAllPlayerTotalCoins = (team?: string): Promise<void> => {
   return new Promise((resolve, reject) => {
-    fetch(`/api/players/reset-total-coins`, {
+    fetch(withTeamQuery(`/api/players/reset-total-coins`, team), {
       method: "PUT",
     })
       .then(() => resolve())
@@ -122,9 +125,11 @@ export const resetAllPlayerTotalCoins = (): Promise<void> => {
   });
 };
 
-export const resetAllPlayerSpaceRaceDetails = (): Promise<void> => {
+export const resetAllPlayerSpaceRaceDetails = (
+  team?: string,
+): Promise<void> => {
   return new Promise((resolve, reject) => {
-    fetch(`/api/players/reset-space-race`, {
+    fetch(withTeamQuery(`/api/players/reset-space-race`, team), {
       method: "PUT",
     })
       .then(() => resolve())
@@ -135,9 +140,11 @@ export const resetAllPlayerSpaceRaceDetails = (): Promise<void> => {
   });
 };
 
-export const resetAllPlayerSnakesAndLaddersDetails = (): Promise<void> => {
+export const resetAllPlayerSnakesAndLaddersDetails = (
+  team?: string,
+): Promise<void> => {
   return new Promise((resolve, reject) => {
-    fetch(`/api/players/reset-snakes-and-ladders`, {
+    fetch(withTeamQuery(`/api/players/reset-snakes-and-ladders`, team), {
       method: "PUT",
     })
       .then(() => resolve())
