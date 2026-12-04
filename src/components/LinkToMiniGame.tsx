@@ -9,8 +9,11 @@ type Props = {
 };
 
 export function LinkToMiniGame({ team }: Props) {
-  const miniGameUrl =
-    team?.toLowerCase() === "corgi" ? "/pacman" : "/snakes-and-ladders";
+  const miniGameUrl = ["corgi", "finvengers"].includes(
+    team?.toLowerCase() ?? "",
+  )
+    ? "/pacman"
+    : "/snakes-and-ladders";
 
   return (
     <FancyLink

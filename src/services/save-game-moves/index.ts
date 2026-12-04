@@ -9,7 +9,8 @@ const getSaveGameForTeam = (team: string | undefined) => {
   }
 
   switch (team.toLowerCase()) {
-    case "corgi": {
+    case "corgi":
+    case "finvengers": {
       return savePacmansPlayersGameMoves;
     }
     default: {
