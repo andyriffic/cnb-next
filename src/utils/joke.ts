@@ -1,3 +1,4 @@
+import type { JokeCategory } from "../teams";
 import { generateRandomInt } from "./random";
 
 export type Joke = {
@@ -192,7 +193,6 @@ const SHARK_JOKES: Joke[] = [
   },
 ];
 
-type JokeCategory = "default" | "shark" | "dog";
 
 const getJokesByCategory = (category: JokeCategory): Joke[] => {
   switch (category) {

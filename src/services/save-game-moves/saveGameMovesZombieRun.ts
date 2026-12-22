@@ -1,3 +1,4 @@
+import { isPlayerOnTeam } from "../../teams";
 import { SETTINGS_PLAYER_ID } from "../../constants";
 import {
   ZombieRunDetails,
@@ -22,10 +23,7 @@ const updatePlayerGameMoves = (
           return;
         }
 
-        if (
-          team &&
-          player.details?.team?.toLowerCase() !== team.toLowerCase()
-        ) {
+        if (!isPlayerOnTeam(player.details?.team, team)) {
           console.log(
             "Skipping player",
             playerMoves.playerId,

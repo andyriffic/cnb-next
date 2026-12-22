@@ -1,3 +1,4 @@
+import { isPlayerOnTeam } from "../../../../teams";
 import { Player } from "../../../../types/Player";
 import { getPlayerIntegerAttributeValue } from "../../../../utils/string";
 import {
@@ -36,9 +37,7 @@ function createPacManPlayer(
     status: "",
     offset: 0,
     teamName: player.details?.team,
-    onTeam: team
-      ? player.details?.team?.toLowerCase() === team.toLowerCase()
-      : true,
+    onTeam: isPlayerOnTeam(player.details?.team, team),
     movesRemaining: player.details?.gameMoves || 0,
     pathIndex: player.details?.pacmanDetails?.index || 0,
     color: player.details?.colourHex || "#FF0000",

@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState, type JSX } from "react";
 import { useRouter } from "next/router";
-import { DEFAULT_THEME, CORGI_THEME, FINVENGERS_THEME } from "../themes";
 import { GlobalGameTheme } from "../themes/types";
 import { getTeamDetails } from "../teams";
 
@@ -18,11 +17,7 @@ const UiThemeContext = React.createContext<UiThemeService | undefined>(
 
 export const UiThemeProvider = ({ children }: Props): JSX.Element => {
   const { team } = useRouter().query;
-  const currentTheme = useMemo(() => {
-    const teamDetails = getTeamDetails(team as string | undefined);
-
-    return teamDetails.theme;
-  }, [team]);
+  const currentTheme = useMemo(() => getTeamDetails(team).theme, [team]);
 
   return (
     <UiThemeContext.Provider

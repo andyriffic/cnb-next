@@ -46,7 +46,7 @@ export const DEFAULT_THEME: GlobalGameTheme = {
   },
 };
 
-const XMAS_THEME: GlobalGameTheme = {
+export const XMAS_THEME: GlobalGameTheme = {
   tokens: {
     ...DEFAULT_THEME.tokens,
     colours: {
@@ -196,4 +196,4 @@ export const HALLOWEEN_THEME: GlobalGameTheme = {
   },
 };
 
-export default DEFAULT_THEME;
+export default XMAS_THEME;

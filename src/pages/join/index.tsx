@@ -16,7 +16,7 @@ import { SpectatorPageLayout } from "../../components/SpectatorPageLayout";
 import { Appear } from "../../components/animations/Appear";
 import { useSocketIo } from "../../providers/SocketIoProvider";
 import cinbyWave from "../../assets/cinby-wave.png";
-import { getTeamDetails } from "../../teams";
+import { getJoinableTeams } from "../../teams";
 
 const Container = styled.div`
   display: flex;
@@ -48,7 +48,7 @@ const TeamJoinButton = styled.button<{ $squadColor: string }>`
   }
 `;
 
-const TEAMS = [getTeamDetails("corgi"), getTeamDetails("finvengers")];
+const TEAMS = getJoinableTeams();
 
 function Page() {
   const router = useRouter();

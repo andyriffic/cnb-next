@@ -1,3 +1,4 @@
+import { isPlayerOnTeam } from "../../teams";
 import { SETTINGS_PLAYER_ID } from "../../constants";
 import { Player } from "../../types/Player";
 
@@ -9,11 +10,9 @@ export const getPlayersToReset = (
   allPlayers: Player[],
   team: string | string[] | undefined,
 ): Player[] => {
-  const teamName = (Array.isArray(team) ? team[0] : team)?.trim().toLowerCase();
-
   return allPlayers
     .filter((p) => p.id !== SETTINGS_PLAYER_ID)
-    .filter((p) => !teamName || p.details?.team?.toLowerCase() === teamName);
+    .filter((p) => isPlayerOnTeam(p.details?.team, team));
 };
 
 export const describeResetTarget = (team: string | string[] | undefined) => {

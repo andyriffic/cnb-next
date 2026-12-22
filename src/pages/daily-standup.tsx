@@ -1,3 +1,4 @@
+import { getTeamDetails } from "../teams";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import { pipe } from "fp-ts/lib/function";
@@ -140,8 +141,7 @@ const Home = ({ joke }: { joke?: Joke }) => {
 export const getServerSideProps: GetServerSideProps = async ({ query }) => {
   const { jokeId, team } = query;
 
-  const jokeCategory =
-    team === "corgi" ? "dog" : team === "finvengers" ? "shark" : "default";
+  const jokeCategory = getTeamDetails(team).jokeCategory;
 
   const parsedJokeId = jokeId ? parseInt(jokeId as string, 10) : null;
   if (parsedJokeId) {

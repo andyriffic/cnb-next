@@ -1,3 +1,4 @@
+import { isPlayerOnTeam } from "../teams";
 import { GetServerSideProps } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
@@ -142,11 +143,7 @@ export const getServerSideProps: GetServerSideProps = async ({ query }) => {
   const allPlayers = (await getAllPlayers()) || [];
   const allValidPlayers = allPlayers
     .filter((p) => !p.tags.includes("no-whos-that"))
-    .filter(
-      (p) =>
-        !team ||
-        p.details?.team?.toLowerCase() === (team as string).toLowerCase(),
-    );
+    .filter((p) => isPlayerOnTeam(p.details?.team, team));
   const allViewCounts = allValidPlayers.map(
     (p) => p.details?.whosThatCount || 0,
   );

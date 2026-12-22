@@ -1,3 +1,4 @@
+import { isPlayerOnTeam } from "../../teams";
 import { GetServerSideProps } from "next";
 import Image from "next/image";
 import { useRouter } from "next/router";
@@ -390,9 +391,7 @@ export const getServerSideProps: GetServerSideProps = async ({
 
   const regularPlayers = players
     .filter(isRegularPlayer)
-    .filter(
-      (p) => !team || p.details?.team?.toLowerCase() === team.toLowerCase(),
-    )
+    .filter((p) => isPlayerOnTeam(p.details?.team, team))
     .map<PlayerNameDetails>((p) => ({ id: p.id, name: p.name }));
 
   return {

@@ -1,3 +1,4 @@
+import { isPlayerOnTeam } from "../teams";
 import { GetServerSideProps } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
@@ -139,10 +140,7 @@ export const getServerSideProps: GetServerSideProps = async ({ query }) => {
 
   const players = await getAllPlayers().then((allPlayers) =>
     !!allPlayers
-      ? allPlayers.filter(
-          (p) =>
-            p.details?.team?.toLowerCase() === (team as string).toLowerCase(),
-        )
+      ? allPlayers.filter((p) => isPlayerOnTeam(p.details?.team, team))
       : [],
   );
 

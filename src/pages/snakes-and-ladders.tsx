@@ -1,6 +1,6 @@
 import { GetServerSideProps } from "next";
 import SnakesAndLadders from "../components/snakes-and-ladders";
-import { getTeamDetails, TeamId } from "../teams";
+import { getTeamDetails, isPlayerOnTeam } from "../teams";
 import { Player } from "../types/Player";
 import {
   getPlayerSnakesAndLaddersDetails,
@@ -13,10 +13,10 @@ import {
 } from "../utils/data/aws-dynamodb-players";
 import { sortByPlayerName } from "../utils/sort";
 
-type Props = { players: Player[]; teamId: TeamId };
+type Props = { players: Player[]; boardImageUrl: string };
 
-export default function Page({ players, teamId }: Props) {
-  return <SnakesAndLadders players={players} teamId={teamId} />;
+export default function Page({ players, boardImageUrl }: Props) {
+  return <SnakesAndLadders players={players} boardImageUrl={boardImageUrl} />;
 }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({
@@ -30,19 +30,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
         .filter(
           (player) => getPlayerSnakesAndLaddersDetails(player).isParticipant,
         )
-        .filter(
-          (player) =>
-            !team ||
-            player.details?.team?.toLowerCase() ===
-              (team as string).toLowerCase(),
-        )
+        .filter((player) => isPlayerOnTeam(player.details?.team, team))
         .sort(sortByPlayerName)
     : [];
 
   return {
     props: {
       players: participants,
-      teamId: getTeamDetails(team as string | undefined).id,
+      boardImageUrl: getTeamDetails(team).snakesAndLaddersBoardImageUrl,
     },
   };
 };

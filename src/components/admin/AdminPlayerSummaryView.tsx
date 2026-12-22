@@ -17,7 +17,7 @@ type Props = {
 };
 
 export const AdminPlayerSummaryView = ({ player, onStartEdit }: Props) => {
-  const teamDetails = getTeamDetails(player.details?.team || "none");
+  const teamDetails = getTeamDetails(player.details?.team);
   return (
     <Card>
       <CenterSpaced $stacked style={{ gap: "0.4rem" }}>

@@ -1,22 +1,14 @@
-import { savePlayersGameMoves as saveSnakesAndLaddeersPlayersGameMoves } from "./saveGameMovesSnakesAndLadders";
-import { savePlayersGameMoves as savePacmansPlayersGameMoves } from "./saveGameMovesPacman";
+import { getTeamDetails, MiniGameId } from "../../teams";
+import { savePlayersGameMoves as saveSnakesAndLaddersPlayersGameMoves } from "./saveGameMovesSnakesAndLadders";
+import { savePlayersGameMoves as savePacmanPlayersGameMoves } from "./saveGameMovesPacman";
 
-//Update this to the current mini-game so users get the correct points allocation and game behaviour
+// Which mini-game each team is playing is configured in src/teams.ts (`miniGame`)
+const SAVE_GAME_MOVES_BY_MINI_GAME = {
+  pacman: savePacmanPlayersGameMoves,
+  "snakes-and-ladders": saveSnakesAndLaddersPlayersGameMoves,
+} satisfies { [key in MiniGameId]: unknown };
 
-const getSaveGameForTeam = (team: string | undefined) => {
-  if (!team) {
-    return saveSnakesAndLaddeersPlayersGameMoves;
-  }
-
-  switch (team.toLowerCase()) {
-    case "corgi":
-    case "finvengers": {
-      return savePacmansPlayersGameMoves;
-    }
-    default: {
-      return saveSnakesAndLaddeersPlayersGameMoves;
-    }
-  }
-};
+const getSaveGameForTeam = (team: string | undefined) =>
+  SAVE_GAME_MOVES_BY_MINI_GAME[getTeamDetails(team).miniGame];
 
 export default getSaveGameForTeam;

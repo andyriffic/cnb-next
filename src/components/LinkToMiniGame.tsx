@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import Link from "next/link";
+import { getMiniGameUrl } from "../teams";
 import { getWhosThatUrl, urlWithTeamQueryParam } from "../utils/url";
 
 const FancyLink = styled(Link)``;
@@ -9,11 +10,7 @@ type Props = {
 };
 
 export function LinkToMiniGame({ team }: Props) {
-  const miniGameUrl = ["corgi", "finvengers"].includes(
-    team?.toLowerCase() ?? "",
-  )
-    ? "/pacman"
-    : "/snakes-and-ladders";
+  const miniGameUrl = getMiniGameUrl(team);
 
   return (
     <FancyLink

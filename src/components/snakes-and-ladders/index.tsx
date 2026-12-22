@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import styled from "styled-components";
-import { TeamId } from "../../teams";
 import { Player } from "../../types/Player";
 import { isClientSideFeatureEnabled } from "../../utils/feature";
 import { useSound } from "../hooks/useSound";
@@ -123,16 +122,11 @@ const getStackOffset = (position: number, total: number): [number, number] => {
   return [(column - (columns - 1) / 2) * 4, (row - (rows - 1) / 2) * 3];
 };
 
-type Props = { players: Player[]; teamId: TeamId };
-
-const getBoardBackgroundImageUrl = (teamId: TeamId) =>
-  teamId === "finvengers"
-    ? "/images/snakes-and-ladders-board-shark-tank.png"
-    : "/images/snakes-and-ladders-board-dog-park.png";
+type Props = { players: Player[]; boardImageUrl: string };
 
 const wormholeCells = BOARD_CELLS.filter((cell) => cell.kind === "wormhole");
 
-export default function SnakesAndLadders({ players, teamId }: Props) {
+export default function SnakesAndLadders({ players, boardImageUrl }: Props) {
   const { boardPlayers, startPlayerTurn, advancePlayer, feedback } =
     useBoardPlayers(players, isClientSideFeatureEnabled("no-save"));
 
@@ -153,7 +147,7 @@ export default function SnakesAndLadders({ players, teamId }: Props) {
     <SpectatorPageLayout>
       <BoardFrame
         aria-label="Snakes and ladders game board"
-        $backgroundImageUrl={getBoardBackgroundImageUrl(teamId)}
+        $backgroundImageUrl={boardImageUrl}
       >
         <PageHeader>
           <Heading>Click each player to move</Heading>
