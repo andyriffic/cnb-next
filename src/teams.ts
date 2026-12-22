@@ -2,7 +2,7 @@ import {
   CORGI_THEME,
   DEFAULT_THEME,
   FINVENGERS_THEME,
-  HALLOWEEN_THEME,
+  XMAS_THEME,
 } from "./themes";
 import { GlobalGameTheme } from "./themes/types";
 
@@ -44,7 +44,7 @@ export const TEAM_DETAILS: { [key in TeamId]: TeamDetails } = {
     backgroundColor: "#1c7721",
     textColor: "#fff",
     mascotImageUrl: "/images/teams/corgi/corgi-mascot-square.png",
-    theme: CORGI_THEME,
+    theme: XMAS_THEME,
   },
   finvengers: {
     id: "finvengers",
